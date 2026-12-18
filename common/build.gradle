@@ -17,18 +17,16 @@ repositories {
 }
 
 dependencies {
-    // We depend on Fabric Loader here to use the Fabric @Environment annotations,
-    // which get remapped to the correct annotations on each platform.
-    // Do NOT use other classes from Fabric Loader.
-    modImplementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    // The common sources use Fabric's Environment annotation for client-only classes.
+    compileOnly "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
 
     // Architectury API
-    modImplementation "dev.architectury:architectury:$rootProject.architectury_api_version"
+    compileOnly "dev.architectury:architectury:$rootProject.architectury_api_version"
 
-    // Mod implementations
-    modImplementation "maven.modrinth:sodium:mc1.21.10-0.7.2-fabric"            // Sodium
-    modImplementation "maven.modrinth:sodium-extra:mc1.21.9-0.7.0+fabric"       // Sodium Extra
-    modImplementation "maven.modrinth:iris:1.9.6+1.21.10-fabric"                // Iris
-    modImplementation "maven.modrinth:distanthorizons:2.3.6-b-1.21.10"          // Distant Horizons
-    modImplementation "maven.modrinth:controlify:2.4.2-fabric,1.21.9"           // Controlify
+    // Optional mod APIs
+    compileOnly "maven.modrinth:sodium:mc26.1.2-0.9.4-fabric"                   // Sodium
+    compileOnly "maven.modrinth:sodium-extra:mc26.1.2-0.9.6+fabric"             // Sodium Extra
+    compileOnly "maven.modrinth:iris:1.11.4+26.1-fabric"                        // Iris
+    compileOnly "maven.modrinth:distanthorizons:3.4.1-26.1.2"                   // Distant Horizons
+    compileOnly "maven.modrinth:controlify:4.1.0+mc26.1.2"                      // Controlify
 }

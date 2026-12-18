@@ -76,9 +76,8 @@ public class EditProfileScreen extends Screen {
 
         LinearLayout linearLayoutSettings = linearLayoutContent.addChild(LinearLayout.vertical().spacing(1), LayoutSettings::alignHorizontallyCenter);
         linearLayoutSettings.addChild(
-                CycleButton.<Integer>builder(value -> Component.literal(value.toString()))
+                CycleButton.<Integer>builder(value -> Component.literal(value.toString()), this.profileConfiguration::getKeybindIndex)
                         .withValues(0, 1, 2, 3)
-                        .withInitialValue(this.profileConfiguration.getKeybindIndex())
                         .create(0, 0, 150, 20, Component.translatable("gui.optionsprofiles.keybind-index"), (button, keybindIndex) -> {
                             this.profileConfiguration.setKeybindIndex(keybindIndex);
                         }),

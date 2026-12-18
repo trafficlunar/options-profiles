@@ -10,7 +10,7 @@ import com.google.common.collect.ImmutableList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
@@ -137,14 +137,14 @@ public class OptionsToggleList extends ContainerObjectSelectionList<OptionsToggl
             }
         }
 
-        public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
             int posX = OptionsToggleList.this.scrollBarX() - this.toggleButton.getWidth() - 10;
             int posY = this.getContentY() - 2;
 
             this.toggleButton.setPosition(posX, posY);
-            this.toggleButton.render(guiGraphics, mouseX, mouseY, tickDelta);
+            this.toggleButton.extractRenderState(graphics, mouseX, mouseY, tickDelta);
 
-            guiGraphics.drawString(OptionsToggleList.this.minecraft.font, this.optionKey, this.getContentX(), this.getContentYMiddle() - 4, -1);
+            graphics.textRenderer().accept(this.getContentX(), this.getContentYMiddle() - 4, this.optionKey);
         }
 
         public List<? extends GuiEventListener> children() {

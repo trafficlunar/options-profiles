@@ -6,7 +6,8 @@ import net.trafficlunar.optionsprofiles.OptionsProfilesMod;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.caffeinemc.mods.sodium.client.SodiumClientMod;
-import net.caffeinemc.mods.sodium.client.gui.SodiumGameOptions;
+import net.caffeinemc.mods.sodium.client.gui.SodiumOptions;
+import com.mojang.blaze3d.textures.FilterMode;
 
 import java.io.FileReader;
 import java.io.IOException;
@@ -25,9 +26,18 @@ public class SodiumLoader {
     }
 
     private static void apply(Configuration configuration) {
-        SodiumClientMod.options().quality.weatherQuality = SodiumGameOptions.WeatherQuality.valueOf(configuration.quality.weather_quality);
-        SodiumClientMod.options().quality.leavesQuality = SodiumGameOptions.LeavesQuality.valueOf(configuration.quality.leaves_quality);
-        SodiumClientMod.options().quality.enableVignette = configuration.quality.enable_vignette;
+        if (configuration.quality.hidden_fluid_culling != null) {
+            SodiumClientMod.options().quality.hiddenFluidCulling = configuration.quality.hidden_fluid_culling;
+        }
+        if (configuration.quality.improved_fluid_shaping != null) {
+            SodiumClientMod.options().quality.improvedFluidShaping = configuration.quality.improved_fluid_shaping;
+        }
+        if (configuration.quality.use_closest_point_entity_sort != null) {
+            SodiumClientMod.options().quality.useClosestPointEntitySort = configuration.quality.use_closest_point_entity_sort;
+        }
+        if (configuration.quality.pixel_filtering_mode != null) {
+            SodiumClientMod.options().quality.pixelFilteringMode = configuration.quality.pixel_filtering_mode;
+        }
 
         SodiumClientMod.options().advanced.enableMemoryTracing = configuration.advanced.enable_memory_tracing;
         SodiumClientMod.options().advanced.useAdvancedStagingBuffers = configuration.advanced.use_advanced_staging_buffers;
@@ -48,7 +58,7 @@ public class SodiumLoader {
         SodiumClientMod.options().debug.terrainSortingEnabled = configuration.debug.terrain_sorting_enabled;
 
         try {
-            SodiumGameOptions.writeToDisk(SodiumClientMod.options());
+            SodiumOptions.writeToDisk(SodiumClientMod.options());
         } catch (IOException e) {
             OptionsProfilesMod.LOGGER.error("An error occurred when loading Sodium's configuration", e);
         }
@@ -62,9 +72,10 @@ public class SodiumLoader {
         public Debug debug;
 
         public static class Quality {
-            public String weather_quality;
-            public String leaves_quality;
-            public boolean enable_vignette;
+            public Boolean hidden_fluid_culling;
+            public Boolean improved_fluid_shaping;
+            public Boolean use_closest_point_entity_sort;
+            public FilterMode pixel_filtering_mode;
         }
 
         public static class Advanced {
