@@ -6,7 +6,7 @@ import net.trafficlunar.optionsprofiles.profiles.Profiles;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -93,17 +93,17 @@ public class ProfilesList extends ContainerObjectSelectionList<ProfilesList.Prof
                     .build();
         }
 
-        public void renderContent(GuiGraphics guiGraphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
+        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float tickDelta) {
             int posX = ProfilesList.this.scrollBarX() - this.loadButton.getWidth() - 10;
             int posY = this.getContentY() - 2;
 
             this.editButton.setPosition(posX - this.editButton.getWidth(), posY);
-            this.editButton.render(guiGraphics, mouseX, mouseY, tickDelta);
+            this.editButton.extractRenderState(graphics, mouseX, mouseY, tickDelta);
 
             this.loadButton.setPosition(posX, posY);
-            this.loadButton.render(guiGraphics, mouseX, mouseY, tickDelta);
+            this.loadButton.extractRenderState(graphics, mouseX, mouseY, tickDelta);
 
-            guiGraphics.drawString(ProfilesList.this.minecraft.font, this.profileName, this.getContentX(), this.getContentYMiddle() - 4, -1);
+            graphics.textRenderer().accept(this.getContentX(), this.getContentYMiddle() - 4, this.profileName);
         }
 
         public List<? extends GuiEventListener> children() {
