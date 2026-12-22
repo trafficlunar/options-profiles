@@ -51,7 +51,7 @@ public class SettingsScreen extends Screen {
     }
 
     public void onClose() {
-        this.minecraft.setScreen(this.lastScreen);
+        this.minecraft.gui.setScreen(this.lastScreen);
         OptionsProfilesMod.config().save();
     }
 }

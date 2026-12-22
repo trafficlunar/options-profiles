@@ -25,7 +25,7 @@ public class ProfilesScreen extends OptionsSubScreen {
 
         this.addRenderableWidget(Button.builder(
                         Component.translatable("gui.optionsprofiles.settings-button"),
-                        (button) -> this.minecraft.setScreen(new SettingsScreen(this)))
+                        (button) -> this.minecraft.gui.setScreen(new SettingsScreen(this)))
                 .width(75)
                 .pos(1, 1)
                 .build());
@@ -51,7 +51,7 @@ public class ProfilesScreen extends OptionsSubScreen {
     }
 
     public void onClose() {
-        this.minecraft.setScreen(lastScreen);
+        this.minecraft.gui.setScreen(lastScreen);
     }
 
     protected void repositionElements() {

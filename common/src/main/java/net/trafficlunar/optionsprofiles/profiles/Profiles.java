@@ -276,7 +276,7 @@ public class Profiles {
         }
 
         minecraft.options.save();
-        minecraft.levelRenderer.allChanged();
+        minecraft.levelExtractor.allChanged();
     }
 
     public static void renameProfile(String profileName, String newProfileName) {

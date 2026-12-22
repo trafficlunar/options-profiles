@@ -27,7 +27,7 @@ public class MixinOptionsScreen extends Screen {
             this.addRenderableWidget(
                     Button.builder(
                                     Component.translatable("gui.optionsprofiles.profiles-menu"),
-                                    (button) -> this.minecraft.setScreen(new ProfilesScreen(this)))
+                                    (button) -> this.minecraft.gui.setScreen(new ProfilesScreen(this)))
                             .width(75)
                             .pos(5, 5)
                             .build()
