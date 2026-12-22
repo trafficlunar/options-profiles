@@ -40,8 +40,6 @@ public class SodiumLoader {
         }
 
         SodiumClientMod.options().advanced.enableMemoryTracing = configuration.advanced.enable_memory_tracing;
-        SodiumClientMod.options().advanced.useAdvancedStagingBuffers = configuration.advanced.use_advanced_staging_buffers;
-        SodiumClientMod.options().advanced.cpuRenderAheadLimit = configuration.advanced.cpu_render_ahead_limit;
 
         SodiumClientMod.options().performance.chunkBuilderThreads = configuration.performance.chunk_builder_threads;
         SodiumClientMod.options().performance.chunkBuildDeferMode = configuration.performance.chunk_build_defer_mode;
@@ -80,8 +78,6 @@ public class SodiumLoader {
 
         public static class Advanced {
             public boolean enable_memory_tracing;
-            public boolean use_advanced_staging_buffers;
-            public int cpu_render_ahead_limit;
         }
 
         public static class Performance {
