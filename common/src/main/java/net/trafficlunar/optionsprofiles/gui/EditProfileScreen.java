@@ -66,7 +66,7 @@ public class EditProfileScreen extends Screen {
         linearLayoutButtons.addChild(
                 Button.builder(
                                 Component.translatable("gui.optionsprofiles.options-toggle").append("..."),
-                                (button) -> this.minecraft.setScreen(new OptionsToggleScreen(this, profileName, profileConfiguration)))
+                                (button) -> this.minecraft.gui.setScreen(new OptionsToggleScreen(this, profileName, profileConfiguration)))
                         .size(150, 20)
                         .pos(this.width / 2 - 75, 187)
                         .tooltip(Tooltip.create(Component.translatable("gui.optionsprofiles.options-toggle.tooltip")))
@@ -131,7 +131,7 @@ public class EditProfileScreen extends Screen {
 
             Profiles.renameProfile(profileName.getString(), this.profileNameEdit.getValue());
         }
-        this.minecraft.setScreen(this.profilesScreen);
+        this.minecraft.gui.setScreen(this.profilesScreen);
         this.profilesScreen.profilesList.refreshEntries();
     }
 }

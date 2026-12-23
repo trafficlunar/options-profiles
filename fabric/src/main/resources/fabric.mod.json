@@ -12,17 +12,17 @@
 	},
 	"license": "GNU GPL 3.0",
 	"icon": "assets/optionsprofiles/icon.png",
-	"environment": "*",
+	"environment": "client",
 	"entrypoints": {
 		"main": ["net.trafficlunar.optionsprofiles.fabric.OptionsProfilesModFabric"],
 		"modmenu": ["net.trafficlunar.optionsprofiles.fabric.ModMenuApiImpl"]
 	},
 	"mixins": ["optionsprofiles.mixins.json"],
 	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": ">=26.1",
+		"fabricloader": ">=${fabric_loader_version}",
+		"minecraft": "${minecraft_version}",
 		"java": ">=25",
-		"architectury": ">=20.0.4",
+		"architectury": ">=${architectury_api_version}",
 		"fabric-api": "*"
 	}
 }

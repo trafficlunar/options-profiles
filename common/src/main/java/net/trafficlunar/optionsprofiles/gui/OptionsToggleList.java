@@ -72,7 +72,7 @@ public class OptionsToggleList extends ContainerObjectSelectionList<OptionsToggl
 
         try (Stream<String> lines = Files.lines(optionsFile)) {
             lines.forEach((line) -> {
-                String[] option = line.split(":");
+                String[] option = line.split(":", 2);
 
                 if (option.length > 1) {                        // If the option value exists (e.g. "lastServer")
                     if (overrideToggle) {                       // We don't need to check for the overriding boolean since this should never be true while the overriding boolean is false.

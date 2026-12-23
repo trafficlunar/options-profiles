@@ -76,7 +76,7 @@ public class ProfilesList extends ContainerObjectSelectionList<ProfilesList.Prof
 
             this.editButton = Button.builder(
                             Component.translatable("gui.optionsprofiles.edit-profile"),
-                            (button) -> minecraft.setScreen(new EditProfileScreen(profilesScreen, profileName)))
+                            (button) -> minecraft.gui.setScreen(new EditProfileScreen(profilesScreen, profileName)))
                     .size(75, 20)
                     .build();
 

@@ -105,7 +105,7 @@ public class Profiles {
                 List<String> optionsToLoad = profileConfiguration.getOptionsToLoad();
 
                 lines.forEach((line) -> {
-                    String[] option = line.split(":");
+                    String[] option = line.split(":", 2);
                     optionsToLoad.add(option[0]);
                 });
 
@@ -186,7 +186,7 @@ public class Profiles {
                 // Read options.txt
                 try (Stream<String> lines = Files.lines(options)) {
                     lines.forEach(line -> {
-                        String[] option = line.split(":");            // Split key and value
+                        String[] option = line.split(":", 2);
 
                         if (option.length > 1) {
                             optionsToWrite.put(option[0], option[1]);           // Add them to the map
@@ -201,7 +201,7 @@ public class Profiles {
                 // Read profile options.txt
                 try (Stream<String> lines = Files.lines(profileOptions)) {
                     lines.forEach(line -> {
-                        String[] option = line.split(":");            // Split key and value
+                        String[] option = line.split(":", 2);
 
                         if (option.length > 1) {
                             if (profileConfiguration.getOptionsToLoad().contains(option[0])) {
@@ -276,7 +276,7 @@ public class Profiles {
         }
 
         minecraft.options.save();
-        minecraft.levelRenderer.allChanged();
+        minecraft.levelExtractor.allChanged();
     }
 
     public static void renameProfile(String profileName, String newProfileName) {

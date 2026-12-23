@@ -42,10 +42,16 @@ dependencies {
 }
 
 processResources {
-    inputs.property 'version', project.version
+    def metadata = [
+        version: project.version,
+        minecraft_version: rootProject.minecraft_version,
+        architectury_api_version: rootProject.architectury_api_version,
+        neoforge_version: rootProject.neoforge_version
+    ]
+    inputs.properties(metadata)
 
     filesMatching('META-INF/neoforge.mods.toml') {
-        expand version: project.version
+        expand metadata
     }
 }
 

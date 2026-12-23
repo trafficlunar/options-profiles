@@ -10,7 +10,7 @@ public class Commands {
                 net.minecraft.commands.Commands
                         .literal("optionsprofiles")
                         .executes(context -> {
-                            Minecraft.getInstance().execute(() -> Minecraft.getInstance().setScreen(new ProfilesScreen(null)));
+                            Minecraft.getInstance().execute(() -> Minecraft.getInstance().gui.setScreen(new ProfilesScreen(null)));
                             return 1;
                         })
         )));
